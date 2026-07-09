@@ -1,0 +1,93 @@
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+======================================================================
+=== Підготовка: модель, Pinecone, BM25 ===
+Пристрій для моделі: mps
+Підключено до індексу Pinecone: arxiv-papers
+BM25-індекс побудовано, документів: 10000
+======================================================================
+=== Запит: "BERT fine-tuning" (точний термін) ===
+
+--- Топ-5 BM25 (лексичний) ---
+1. [BM25  18.691] Fine-Tuning BERT for Domain-Specific Question Answering: Toward Edu... (2025, cs.CL)
+2. [BM25  17.025] You Only Compress Once: Towards Effective and Elastic BERT Compress... (2021, cs.CL)
+3. [BM25  16.991] Exploiting Sentence-Level Representations for Passage Ranking (2021, cs.IR)
+4. [BM25  15.635] LegalTurk Optimized BERT for Multi-Label Text Classification and NER (2024, cs.CL)
+5. [BM25  13.704] Model Bias in NLP -- Application to Hate Speech Classification usin... (2021, cs.CL)
+
+--- Топ-5 векторний (Pinecone, cosine) ---
+1. [cos 0.8698] Alignment For Performance Improvement in Conversation Bots (2024, cs.LG)
+2. [cos 0.8659] Diminishing Stereotype Bias in Image Generation Model using   Reinf... (2024, cs.CV)
+3. [cos 0.8652] Uncovering RL Integration in SSL Loss: Objective-Specific Implicati... (2024, cs.LG)
+4. [cos 0.8640] Maximising the Set-Piece Return: Optimising Football Corner Tactics... (2026, cs.LG)
+5. [cos 0.8635] Mastering Strategy Card Game (Hearthstone) with Improved Techniques (2023, cs.LG)
+
+--- Топ-5 гібридний (RRF) ---
+1. [RRF 0.01639] [  BM25] Fine-Tuning BERT for Domain-Specific Question Answering: Toward Edu...
+2. [RRF 0.01639] [вектор] Alignment For Performance Improvement in Conversation Bots
+3. [RRF 0.01613] [  BM25] You Only Compress Once: Towards Effective and Elastic BERT Compress...
+4. [RRF 0.01613] [вектор] Diminishing Stereotype Bias in Image Generation Model using   Reinf...
+5. [RRF 0.01587] [  BM25] Exploiting Sentence-Level Representations for Passage Ranking
+======================================================================
+=== Запит: "Yann LeCun convolutional networks" (ім'я автора) ===
+
+--- Топ-5 BM25 (лексичний) ---
+1. [BM25  10.106] Cylindrical Convolutional Networks for Joint Object Detection and  ... (2020, cs.CV)
+2. [BM25   9.516] Seeing Convolution Through the Eyes of Finite Transformation Semigr... (2019, cs.LG)
+3. [BM25   8.614] Sparse Diffusion-Convolutional Neural Networks (2017, cs.LG)
+4. [BM25   8.592] Graph Convolutional Neural Networks via Scattering (2018, cs.IT)
+5. [BM25   8.579] Complex Network Classification with Convolutional Neural Network (2018, cs.CV)
+
+--- Топ-5 векторний (Pinecone, cosine) ---
+1. [cos 0.8919] KHNNs: hypercomplex neural networks computations via Keras using Te... (2024, cs.LG)
+2. [cos 0.8795] Steps Toward Deep Kernel Methods from Infinite Neural Networks (2015, cs.LG)
+3. [cos 0.8772] Convergence of Deep Neural Networks with General Activation Functio... (2022, cs.LG)
+4. [cos 0.8746] TensorLayer: A Versatile Library for Efficient Deep Learning Develo... (2017, cs.LG)
+5. [cos 0.8736] Graph Convolutional Neural Networks via Scattering (2018, cs.IT)
+
+--- Топ-5 гібридний (RRF) ---
+1. [RRF 0.03101] [обидва] Graph Convolutional Neural Networks via Scattering
+2. [RRF 0.02878] [обидва] CNN-JEPA: Self-Supervised Pretraining Convolutional Neural Networks...
+3. [RRF 0.01639] [  BM25] Cylindrical Convolutional Networks for Joint Object Detection and  ...
+4. [RRF 0.01639] [вектор] KHNNs: hypercomplex neural networks computations via Keras using Te...
+5. [RRF 0.01613] [  BM25] Seeing Convolution Through the Eyes of Finite Transformation Semigr...
+======================================================================
+=== Запит: "making computers understand human emotions from text" (перефразування без явних термінів) ===
+
+--- Топ-5 BM25 (лексичний) ---
+1. [BM25  23.219] A Systematic Study Of Various Fingertip Detection Techniques For Ai... (2023, cs.HC)
+2. [BM25  17.017] Detection of Emotions in Hindi-English Code Mixed Text Data (2021, cs.CL)
+3. [BM25  15.903] CPED: A Large-Scale Chinese Personalized and Emotional Dialogue Dat... (2022, cs.CL)
+4. [BM25  15.540] Towards Empathetic Human-Robot Interactions (2016, cs.CL)
+5. [BM25  15.363] AlignCap: Aligning Speech Emotion Captioning to Human Preferences (2024, cs.CL)
+
+--- Топ-5 векторний (Pinecone, cosine) ---
+1. [cos 0.8892] Understanding of Emotion Perception from Art (2021, cs.CV)
+2. [cos 0.8884] Towards Empathetic Human-Robot Interactions (2016, cs.CL)
+3. [cos 0.8855] Detection of Emotions in Hindi-English Code Mixed Text Data (2021, cs.CL)
+4. [cos 0.8826] Feeds Don't Tell the Whole Story: Measuring Online-Offline Emotion ... (2026, cs.HC)
+5. [cos 0.8795] Quantified Facial Temporal-Expressiveness Dynamics for Affect Analysis (2020, cs.CV)
+
+--- Топ-5 гібридний (RRF) ---
+1. [RRF 0.03200] [обидва] Detection of Emotions in Hindi-English Code Mixed Text Data
+2. [RRF 0.03175] [обидва] Towards Empathetic Human-Robot Interactions
+3. [RRF 0.03154] [обидва] Understanding of Emotion Perception from Art
+4. [RRF 0.03055] [обидва] Feeds Don't Tell the Whole Story: Measuring Online-Offline Emotion ...
+5. [RRF 0.01639] [  BM25] A Systematic Study Of Various Fingertip Detection Techniques For Ai...
+======================================================================
+=== Вплив параметра k у RRF ===
+
+Запит: "BERT fine-tuning", топ-5 RRF поруч:
+
+k=60                                                      | k=1
+-------------------------------------------------------------------------------------------------------------------
+Fine-Tuning BERT for Domain-Specific Question Answer...   | Fine-Tuning BERT for Domain-Specific Question Answer...
+Alignment For Performance Improvement in Conversatio...   | Alignment For Performance Improvement in Conversatio...
+You Only Compress Once: Towards Effective and Elasti...   | You Only Compress Once: Towards Effective and Elasti...
+Diminishing Stereotype Bias in Image Generation Mode...   | Diminishing Stereotype Bias in Image Generation Mode...
+Exploiting Sentence-Level Representations for Passag...   | Exploiting Sentence-Level Representations for Passag...
+
+Спільних документів у топ-5: 5 із 5
+Позицій з різними документами: 0 із 5
+Порядок збігається повністю: так
+======================================================================
+Гібридний пошук завершено.

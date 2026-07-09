@@ -1,0 +1,108 @@
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+======================================================================
+=== Підключення до Pinecone та завантаження моделі ===
+Пристрій для моделі: mps
+Завантажено 10000 статей з data/arxiv_subset.parquet
+======================================================================
+=== Чистий семантичний пошук ===
+Запит: 'teaching machines to recognize objects in pictures'
+
+  1. [score=0.8601] Visual Character Recognition using Artificial Neural Networks
+     категорія: cs.NE, рік: 2005, id: paper_9953
+     анотація: The recognition of optical characters is known to be one of the earliest applications of Artificial Neural Networks, which partially emulate human thinking in the domain of artificial intelligence. In...
+  2. [score=0.8572] Object Learning and Robust 3D Reconstruction
+     категорія: cs.CV, рік: 2025, id: paper_7666
+     анотація: In this thesis we discuss architectural designs and training methods for a neural network to have the ability of dissecting an image into objects of interest without supervision. The main challenge in...
+  3. [score=0.8526] Algebraic Expression of Subjective Spatial and Temporal Patterns
+     категорія: cs.LG, рік: 2018, id: paper_1755
+     анотація: Universal learning machine is a theory trying to study machine learning from mathematical point of view. The outside world is reflected inside an universal learning machine according to pattern of inc...
+  4. [score=0.8507] A Neural Representation of Sketch Drawings
+     категорія: cs.NE, рік: 2017, id: paper_1323
+     анотація: We present sketch-rnn, a recurrent neural network (RNN) able to construct stroke-based drawings of common objects. The model is trained on thousands of crude human-drawn images representing hundreds o...
+  5. [score=0.8490] Sketch-Inspector: a Deep Mixture Model for High-Quality Sketch   Generation of Cats
+     категорія: cs.CV, рік: 2020, id: paper_3155
+     анотація: With the involvement of artificial intelligence (AI), sketches can be automatically generated under certain topics. Even though breakthroughs have been made in previous studies in this area, a relativ...
+======================================================================
+=== Пошук з фільтрацією ===
+
+Запит: 'reinforcement learning'
+Приклад A: category = cs.LG, year >= 2022
+  1. [score=0.8646] Evolutionary Discovery of Reinforcement Learning Algorithms via Large Language Models
+     категорія: cs.LG, рік: 2026, id: paper_9288
+  2. [score=0.8621] Model predictive control-based value estimation for efficient   reinforcement learning
+     категорія: cs.LG, рік: 2023, id: paper_5624
+  3. [score=0.8620] Equivariant Reinforcement Learning for Quadrotor UAV
+     категорія: cs.LG, рік: 2022, id: paper_4367
+  4. [score=0.8587] Resource Governance in Networked Systems via Integrated Variational   Autoencoders and Reinforcement Learning
+     категорія: cs.LG, рік: 2024, id: paper_6970
+  5. [score=0.8584] Embedding Contextual Information through Reward Shaping in Multi-Agent   Learning: A Case Study from Google Football
+     категорія: cs.LG, рік: 2023, id: paper_5054
+
+Приклад B: year < 2015 (будь-яка категорія)
+  1. [score=0.8249] Idiotypic Immune Networks in Mobile Robot Control
+     категорія: cs.NE, рік: 2008, id: paper_34
+  2. [score=0.8236] Tandem halving problems by DCJ
+     категорія: cs.DS, рік: 2012, id: paper_332
+  3. [score=0.8203] Free-configuration Biased Sampling for Motion Planning: Errata
+     категорія: cs.RO, рік: 2013, id: paper_570
+  4. [score=0.8174] Adaptive Stochastic Resource Control: A Machine Learning Approach
+     категорія: cs.LG, рік: 2014, id: paper_601
+  5. [score=0.8127] Imitation of Life: Advanced system for native Artificial Evolution
+     категорія: cs.NE, рік: 2011, id: paper_230
+
+Без фільтра (базова лінія для порівняння):
+  1. [score=0.8705] Macro Action Reinforcement Learning with Sequence Disentanglement using   Variational Autoencoder
+     категорія: cs.LG, рік: 2019, id: paper_2119
+  2. [score=0.8680] SIBRE: Self Improvement Based REwards for Adaptive Feedback in   Reinforcement Learning
+     категорія: cs.LG, рік: 2020, id: paper_2728
+  3. [score=0.8677] Experience enrichment based task independent reward model
+     категорія: cs.AI, рік: 2017, id: paper_1362
+  4. [score=0.8647] Evolutionary Discovery of Reinforcement Learning Algorithms via Large Language Models
+     категорія: cs.LG, рік: 2026, id: paper_9288
+  5. [score=0.8640] A Domain-Knowledge-Aided Deep Reinforcement Learning Approach for Flight   Control Design
+     категорія: cs.AI, рік: 2019, id: paper_2352
+
+Порівняння видач (перетин id у топ-5):
+  A (cs.LG, >=2022)  та без фільтра: 1 спільних
+  B (<2015)          та без фільтра: 0 спільних
+  A                  та B:           0 спільних
+Висновок: фільтр за роком повністю або майже повністю змінює видачу — семантично найближчі статті розкидані за роками, тому часовий зріз витісняє їх іншими, менш близькими, але релевантними умовам фільтра.
+======================================================================
+=== Порівняння метрик схожості локально ===
+Запит: 'teaching machines to recognize objects in pictures'
+Локальні ембедінги: (10000, 768)
+
+Топ-5 за cosine similarity (більше = краще):
+  1. [cos=0.8601] Visual Character Recognition using Artificial Neural Networks
+  2. [cos=0.8572] Object Learning and Robust 3D Reconstruction
+  3. [cos=0.8526] Algebraic Expression of Subjective Spatial and Temporal Patterns
+  4. [cos=0.8507] A Neural Representation of Sketch Drawings
+  5. [cos=0.8490] Sketch-Inspector: a Deep Mixture Model for High-Quality Sketch   Generation of Cats
+
+Топ-5 за dot product (більше = краще):
+  1. [dot=0.8601] Visual Character Recognition using Artificial Neural Networks
+  2. [dot=0.8572] Object Learning and Robust 3D Reconstruction
+  3. [dot=0.8526] Algebraic Expression of Subjective Spatial and Temporal Patterns
+  4. [dot=0.8507] A Neural Representation of Sketch Drawings
+  5. [dot=0.8490] Sketch-Inspector: a Deep Mixture Model for High-Quality Sketch   Generation of Cats
+
+Топ-5 за L2-відстанню (менше = краще):
+  1. [L2=0.5290] Visual Character Recognition using Artificial Neural Networks
+  2. [L2=0.5344] Object Learning and Robust 3D Reconstruction
+  3. [L2=0.5430] Algebraic Expression of Subjective Spatial and Temporal Patterns
+  4. [L2=0.5465] A Neural Representation of Sketch Drawings
+  5. [L2=0.5495] Sketch-Inspector: a Deep Mixture Model for High-Quality Sketch   Generation of Cats
+
+Порівняння трьох топ-5 (id вектора за рангом):
+  ранг  cosine        dot           L2
+  1     paper_9953    paper_9953    paper_9953
+  2     paper_7666    paper_7666    paper_7666
+  3     paper_1755    paper_1755    paper_1755
+  4     paper_1323    paper_1323    paper_1323
+  5     paper_3155    paper_3155    paper_3155
+
+Cosine та dot дають ідентичний топ-5 (з порядком): True
+L2 дає той самий порядок, що й cosine: True
+Висновок: для L2-нормованих векторів усі три метрики еквівалентні за ранжуванням — dot product дорівнює cosine, а L2-відстань монотонно спадає зі зростанням cosine, тому вибір метрики впливає лише на інтерпретацію числових значень, а не на порядок результатів.
+======================================================================
+Частину 3 завершено.

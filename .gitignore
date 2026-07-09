@@ -1,0 +1,16 @@
+# Секрети
+.env
+
+# Дані та артефакти (генеруються скриптами, завеликі для git)
+data/
+embeddings/
+arxiv-metadata-oai-snapshot.json
+arxiv.zip
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

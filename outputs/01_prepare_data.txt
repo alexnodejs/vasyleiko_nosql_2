@@ -1,0 +1,39 @@
+
+Читаємо датасет: 3094252it [00:10, 287377.86it/s]
+
+Переглянуто cs.*-статей у снапшоті: 782744
+
+Завантажено статей: 10000
+
+Розподіл за категоріями (топ-10):
+category
+cs.CV    2010
+cs.LG    1707
+cs.CL    1060
+cs.IT     556
+cs.AI     521
+cs.RO     496
+cs.CR     440
+cs.SE     296
+cs.NI     260
+cs.DS     238
+Name: count, dtype: int64
+
+Розподіл за роками:
+year
+2017     367
+2018     431
+2019     540
+2020     690
+2021     751
+2022     848
+2023     981
+2024    1397
+2025    1609
+2026    1074
+Name: count, dtype: int64
+
+Приклад запису:
+{'id': '0704.1829', 'title': 'On-line Chain Partitions of Up-growing Semi-orders', 'abstract': 'On-line chain partition is a two-player game between Spoiler and Algorithm. Spoiler presents a partially ordered set, point by point. Algorithm assigns incoming points (immediately and irrevocably) to the chains which constitute a chain partition of the order. The value of the game for orders of width $w$ is a minimum number $\\fVal(w)$ such that Algorithm has a strategy using at most $\\fVal(w)$ chains on orders of width at most $w$. We analyze the chain partition game for up-growing semi-orders. Surprisingly, the golden ratio comes into play and the value of the game is $\\lfloor\\frac{1+\\sqrt{5}}{2}\\; w \\rfloor$.', 'authors': 'Felsner Stefan, Kloch Kamil, Matecki Grzegorz, Micek Piotr', 'year': 2007, 'category': 'cs.DM'}
+
+Збережено в data/arxiv_subset.parquet

@@ -1,0 +1,89 @@
+No sentence-transformers model found with name allenai/specter2_base. Creating a new one with mean pooling.
+======================================================================
+=== Крок 1: відбір статей з найдовшими анотаціями ===
+Відібрано 30 статей з найдовшими анотаціями.
+Довжина анотацій (слів): мін=294, макс=482, середня=309.7
+======================================================================
+=== Крок 2: нарізання анотацій двома стратегіями ===
+Fixed-size: 156 чанків, semantic: 148 чанків.
+======================================================================
+=== Крок 3: обчислення ембедингів чанків ===
+Пристрій: mps
+
+Batches: 100%|██████████| 5/5 [00:00<00:00,  6.36it/s]
+
+Batches: 100%|██████████| 5/5 [00:00<00:00, 12.02it/s]
+======================================================================
+=== Крок 4: створення індексів та завантаження чанків ===
+Створюю індекс 'arxiv-chunks-fixed'...
+Індекс 'arxiv-chunks-fixed' готовий.
+Створюю індекс 'arxiv-chunks-semantic'...
+Індекс 'arxiv-chunks-semantic' готовий.
+
+Upsert (arxiv-chunks-fixed): 100%|██████████| 2/2 [00:02<00:00,  1.24s/it]
+
+Upsert (arxiv-chunks-semantic): 100%|██████████| 2/2 [00:02<00:00,  1.26s/it]
+Очікую узгодження статистики індексів...
+  arxiv-chunks-fixed: 156/156 векторів
+  arxiv-chunks-semantic: 148/148 векторів
+======================================================================
+=== Крок 5: статистика чанків за стратегіями ===
+fixed-size: всього чанків = 156, середня довжина = 75.7 слів
+semantic: всього чанків = 148, середня довжина = 62.8 слів
+
+Приклад розрізаного речення (стаття paper_5476, стратегія fixed):
+  кінець чанка 0:   ...scale is developed using an agent-based model. The model integrates
+  початок чанка 1:  interdisciplinary approach simulating pedestrians' evacuation during earthquakes at the city...
+  Речення обірване на межі вікна — semantic-стратегія такого не допускає.
+======================================================================
+=== Крок 6: порівняльний пошук по чанкових індексах ===
+
+Запит: 'deep learning for image recognition'
+  --- Індекс: arxiv-chunks-fixed ---
+  1. [0.8521] On Inductive Biases for Machine Learning in Data Constrained Settings
+     чанк №0: Learning with limited data is one of the biggest problems of machine learning. Current approaches to this issue consist in learning general representa...
+  2. [0.8398] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №0: Deep neural networks (DNNs) are being increasingly used to make predictions from functional magnetic resonance imaging (fMRI) data. However, they are ...
+  3. [0.8378] Natural Language Person Search Using Deep Reinforcement Learning
+     чанк №1: of images for video surveillance applications (S.Li et.al). We see (Fu.et al) provides an end to end approach for object-based retrieval using deep re...
+  4. [0.8347] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №2: information, as ground truth is not always available. In this paper, we review a variety of methods for producing gradient-based saliency maps, and pr...
+  5. [0.8342] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №4: widely in interpretability, in both in synthetic and HCP fMRI data. Strikingly, even when DNN and linear models decode at comparable levels of perform...
+  --- Індекс: arxiv-chunks-semantic ---
+  1. [0.8427] On Inductive Biases for Machine Learning in Data Constrained Settings
+     чанк №0: Learning with limited data is one of the biggest problems of machine learning. Current approaches to this issue consist in learning general representa...
+  2. [0.8420] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №0: Deep neural networks (DNNs) are being increasingly used to make predictions from functional magnetic resonance imaging (fMRI) data. However, they are ...
+  3. [0.8404] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №2: In this paper, we review a variety of methods for producing gradient-based saliency maps, and present a new adversarial training method we developed t...
+  4. [0.8376] On Inductive Biases for Machine Learning in Data Constrained Settings
+     чанк №2: Our approach falls under the hood of "inductive biases", which can be defined as hypothesis on the data at hand restricting the space of models to exp...
+  5. [0.8373] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №4: Strikingly, even when DNN and linear models decode at comparable levels of performance, DNN saliency maps score higher on interpretability than linear...
+
+Запит: 'optimization of neural network training'
+  --- Індекс: arxiv-chunks-fixed ---
+  1. [0.8201] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №2: information, as ground truth is not always available. In this paper, we review a variety of methods for producing gradient-based saliency maps, and pr...
+  2. [0.8145] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №0: Deep neural networks (DNNs) are being increasingly used to make predictions from functional magnetic resonance imaging (fMRI) data. However, they are ...
+  3. [0.8136] On Inductive Biases for Machine Learning in Data Constrained Settings
+     чанк №1: yet solve common problems of deep learning such as model interpretability or the overall need for data. This thesis explores a different answer to the...
+  4. [0.8120] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №4: widely in interpretability, in both in synthetic and HCP fMRI data. Strikingly, even when DNN and linear models decode at comparable levels of perform...
+  5. [0.8083] Deep Reinforcement Learning Methods for Structure-Guided Processing Path   Optimization
+     чанк №0: A major goal of materials design is to find material structures with desired properties and in a second step to find a processing path to reach one of...
+  --- Індекс: arxiv-chunks-semantic ---
+  1. [0.8278] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №2: In this paper, we review a variety of methods for producing gradient-based saliency maps, and present a new adversarial training method we developed t...
+  2. [0.8161] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №0: Deep neural networks (DNNs) are being increasingly used to make predictions from functional magnetic resonance imaging (fMRI) data. However, they are ...
+  3. [0.8112] Improving the Interpretability of fMRI Decoding using Deep Neural   Networks and Adversarial Robustness
+     чанк №4: Strikingly, even when DNN and linear models decode at comparable levels of performance, DNN saliency maps score higher on interpretability than linear...
+  4. [0.8094] On Inductive Biases for Machine Learning in Data Constrained Settings
+     чанк №2: Our approach falls under the hood of "inductive biases", which can be defined as hypothesis on the data at hand restricting the space of models to exp...
+  5. [0.8067] Deep Reinforcement Learning Methods for Structure-Guided Processing Path   Optimization
+     чанк №0: A major goal of materials design is to find material structures with desired properties and in a second step to find a processing path to reach one of...
+======================================================================
+Частину 4 (chunking) завершено.
